@@ -1,16 +1,32 @@
-import { createCliRenderer, TextAttributes } from '@opentui/core'
+import { createCliRenderer } from '@opentui/core'
 import { createRoot } from '@opentui/react'
+import {
+  createMemoryHistory,
+  createRouter,
+  RouterProvider,
+} from '@tanstack/react-router'
+import { routeTree } from './routeTree.gen'
+
+const memoryHistory = createMemoryHistory({
+  initialEntries: ['/'],
+})
+
+const router = createRouter({
+  routeTree,
+  history: memoryHistory,
+})
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router
+  }
+}
 
 function App() {
-  return (
-    <box alignItems="center" justifyContent="center" flexGrow={1}>
-      <box justifyContent="center" alignItems="flex-end">
-        <ascii-font font="tiny" text="OpenTUI" />
-        <text attributes={TextAttributes.DIM}>What will you build?</text>
-      </box>
-    </box>
-  )
+  return <RouterProvider router={router} />
 }
+
+await router.load()
 
 const renderer = await createCliRenderer()
 createRoot(renderer).render(<App />)
