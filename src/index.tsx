@@ -8,7 +8,7 @@ import {
 import { routeTree } from './routeTree.gen'
 
 const memoryHistory = createMemoryHistory({
-  initialEntries: ['/'],
+  initialEntries: ['/changesets'],
 })
 
 const router = createRouter({
